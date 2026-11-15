@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090d18">
+  <title>CSS OTP Process UI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="page-heading">
+      <p class="eyebrow">SECURE AUTHENTICATION</p>
+      <h1>CSS OTP Process UI</h1>
+      <p class="page-subtitle">A simple and secure mobile verification experience</p>
+    </header>
+
+    <section class="auth-card" aria-live="polite">
+      <!-- Step 1: Mobile number -->
+      <div id="phoneScreen" class="screen active">
+        <div class="otp-icon lock-icon" aria-hidden="true">🔐</div>
+        <h2>Secure Login</h2>
+        <p class="subtitle">Enter your mobile number to receive a one-time verification code.</p>
+
+        <div class="phone-box">
+          <label for="phone">Mobile Number</label>
+          <div class="phone-input">
+            <select class="country" id="country" aria-label="Country code">
+              <option value="+91">+91</option>
+              <option value="+1">+1</option>
+            </select>
+            <input type="tel" id="phone" class="phone" placeholder="Enter mobile number"
+              maxlength="10" inputmode="numeric" autocomplete="tel-national">
+          </div>
+          <p class="field-error" id="phoneError" role="alert"></p>
+        </div>
+
+        <button class="btn" id="sendBtn" type="button">Send OTP <span>→</span></button>
+        <div class="progress"><div class="progress-bar" id="phoneProgress"></div></div>
+      </div>
+
+      <!-- Step 2: Verify OTP -->
+      <div id="otpScreen" class="screen">
+        <div class="otp-icon mail-icon" aria-hidden="true">✉</div>
+        <h2>Verify OTP</h2>
+        <p class="subtitle">We've sent a 6-digit verification code to<br><strong id="maskedPhone">+91 ••••••••</strong></p>
+
+        <div class="otp-inputs" id="otpInputs" aria-label="Six digit verification code">
+          <input aria-label="OTP digit 1" inputmode="numeric" maxlength="1" autocomplete="one-time-code">
+          <input aria-label="OTP digit 2" inputmode="numeric" maxlength="1">
+          <input aria-label="OTP digit 3" inputmode="numeric" maxlength="1">
+          <input aria-label="OTP digit 4" inputmode="numeric" maxlength="1">
+          <input aria-label="OTP digit 5" inputmode="numeric" maxlength="1">
+          <input aria-label="OTP digit 6" inputmode="numeric" maxlength="1">
+        </div>
+        <p class="field-error otp-error" id="otpError" role="alert"></p>
+
+        <p class="timer">Code expires in <strong id="countdown">01:00</strong></p>
+        <button class="btn" id="verifyBtn" type="button">Verify OTP ✓</button>
+        <p class="resend">Didn't receive the code? <button id="resendBtn" type="button" disabled>Resend OTP</button></p>
+        <button class="change-number" id="changeNumber" type="button">← Change mobile number</button>
+        <div class="progress"><div class="progress-bar verify-progress" id="verifyProgress"></div></div>
+      </div>
+
+      <!-- Step 3: Success -->
+      <div id="successScreen" class="screen success-screen">
+        <div class="success-icon" aria-hidden="true">✓</div>
+        <h2>Verified!</h2>
+        <p class="subtitle">Your mobile number has been successfully verified.</p>
+        <button class="btn" id="continueBtn" type="button">Continue <span>→</span></button>
+      </div>
+    </section>
+    <p class="demo-note">FRONTEND DEMO · Demo OTP: <strong>123456</strong></p>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
